@@ -1,0 +1,11 @@
+{
+  "name": "kerfine-connect",
+  "private": true,
+  "version": "0.2.0",
+  "license": "MIT",
+  "engines": {"node": ">=22.13"},
+  "scripts": {
+    "demo": "node examples/demo.mjs",
+    "test": "node --test sdk/kit.test.mjs examples/examples.test.mjs skills/kerfine-order-check/scripts/run.test.mjs skills/kerfine-work-brief/scripts/run.test.mjs skills/kerfine-split/scripts/run.test.mjs tests/public.test.mjs"
+  }
+}

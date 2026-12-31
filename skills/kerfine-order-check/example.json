@@ -1,0 +1,20 @@
+{
+  "currency": "CZK",
+  "agreedGrossMinor": 285000,
+  "lines": [
+    {
+      "lineId": "work",
+      "description": "Kontrola",
+      "quantity": 2,
+      "unit": "hod",
+      "unitGrossMinor": 92500
+    },
+    {
+      "lineId": "part",
+      "description": "Sada",
+      "quantity": 1,
+      "unit": "ks",
+      "unitGrossMinor": 100000
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "currency": "CZK",
+  "totalMinor": 100000,
+  "weights": [
+    1,
+    1,
+    1
+  ]
+}

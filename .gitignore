@@ -1,0 +1,9 @@
+.env
+.env.*
+node_modules/
+*.kerfine.json
+*.sqlite*
+*.log
+*.pem
+*.key
+.DS_Store

@@ -1,0 +1,1676 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "KERFINE Connect · Partner billing",
+    "version": "1.3.0",
+    "description": "Reference contract for authorized server connections. Availability depends on your installation. All examples are fictional."
+  },
+  "servers": [
+    {
+      "url": "https://example.invalid/api/v1",
+      "description": "Replace with the approved API base for your deployment."
+    }
+  ],
+  "components": {
+    "schemas": {
+      "Connection": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "connectionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "branchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sandbox",
+              "live"
+            ]
+          },
+          "applicationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "grants": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "billing:prepare",
+                "billing:read",
+                "billing:files"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "currencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "CZK"
+              ]
+            }
+          },
+          "maxLines": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 40
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            }
+          }
+        },
+        "required": [
+          "organizationId",
+          "connectionId",
+          "branchId",
+          "environment",
+          "applicationId",
+          "grants",
+          "currencies",
+          "maxLines",
+          "capabilities"
+        ],
+        "additionalProperties": false
+      },
+      "Buyer": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "address": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "ico": {
+            "type": "string",
+            "pattern": "^[0-9]{8}$"
+          },
+          "dic": {
+            "type": "string",
+            "pattern": "^CZ[0-9]{8,10}$"
+          }
+        },
+        "required": [
+          "name",
+          "address"
+        ],
+        "additionalProperties": false
+      },
+      "Line": {
+        "type": "object",
+        "properties": {
+          "lineId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "ks",
+              "hod",
+              "služba"
+            ]
+          },
+          "unitGrossMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000000
+          }
+        },
+        "required": [
+          "lineId",
+          "description",
+          "quantity",
+          "unit",
+          "unitGrossMinor"
+        ],
+        "additionalProperties": false
+      },
+      "Prepare": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "connectionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "branchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sandbox",
+              "live"
+            ]
+          },
+          "externalOrderId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "CZK"
+            ]
+          },
+          "agreedGrossMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000000
+          },
+          "serviceDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "requestedDueDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/Buyer"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "minItems": 1,
+            "maxItems": 40
+          }
+        },
+        "required": [
+          "organizationId",
+          "connectionId",
+          "branchId",
+          "environment",
+          "externalOrderId",
+          "revision",
+          "currency",
+          "agreedGrossMinor",
+          "serviceDate",
+          "requestedDueDate",
+          "customer",
+          "lines"
+        ],
+        "additionalProperties": false
+      },
+      "Document": {
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "invoice",
+              "payment_receipt",
+              "service_confirmation",
+              "cash_receipt",
+              "advance_request",
+              "advance_tax_document",
+              "correction"
+            ]
+          },
+          "number": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "issued",
+              "cancelled",
+              "corrected"
+            ]
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "effect": {
+            "type": "string",
+            "enum": [
+              "charge",
+              "credit",
+              "evidence"
+            ]
+          },
+          "issuedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paymentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "relatedDocumentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "fileAvailable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "documentId",
+          "kind",
+          "number",
+          "state",
+          "amountMinor",
+          "effect",
+          "issuedAt",
+          "fileAvailable"
+        ],
+        "additionalProperties": false
+      },
+      "Payment": {
+        "type": "object",
+        "properties": {
+          "paymentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "card",
+              "bank",
+              "other"
+            ]
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000000
+          },
+          "refundedMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "partially_refunded",
+              "refunded",
+              "reversed"
+            ]
+          },
+          "confirmedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "paymentId",
+          "method",
+          "amountMinor",
+          "refundedMinor",
+          "state",
+          "confirmedAt"
+        ],
+        "additionalProperties": false
+      },
+      "BillingRequest": {
+        "type": "object",
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "connectionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "branchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sandbox",
+              "live"
+            ]
+          },
+          "externalOrderId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "CZK"
+            ]
+          },
+          "reviewPath": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 512,
+            "pattern": "^/app(?:[/?].*)?$"
+          },
+          "documentState": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "issued",
+              "cancelled",
+              "deleted",
+              "conflict",
+              "superseded"
+            ]
+          },
+          "paymentState": {
+            "type": "string",
+            "enum": [
+              "unpaid",
+              "partial",
+              "paid",
+              "overpaid",
+              "partially_refunded",
+              "refunded",
+              "reversed",
+              "unverified"
+            ]
+          },
+          "reconciliation": {
+            "type": "string",
+            "enum": [
+              "matched",
+              "review_required",
+              "unavailable"
+            ]
+          },
+          "agreedGrossMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000000
+          },
+          "invoicedMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "appliedMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "outstandingMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "creditMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000000
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Document"
+            }
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Payment"
+            }
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "organizationId",
+          "connectionId",
+          "branchId",
+          "environment",
+          "externalOrderId",
+          "revision",
+          "requestId",
+          "version",
+          "currency",
+          "documentState",
+          "paymentState",
+          "reconciliation",
+          "agreedGrossMinor",
+          "invoicedMinor",
+          "appliedMinor",
+          "outstandingMinor",
+          "creditMinor",
+          "documents",
+          "payments",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "Event": {
+        "type": "object",
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "eventType": {
+            "type": "string",
+            "enum": [
+              "billing.draft_created",
+              "billing.draft_deleted",
+              "billing.invoice_issued",
+              "billing.payment_recorded",
+              "billing.payment_reversed",
+              "billing.payment_refunded",
+              "billing.receipt_issued",
+              "billing.document_corrected",
+              "billing.document_cancelled",
+              "billing.conflict",
+              "billing.updated"
+            ]
+          },
+          "organizationId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "connectionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "branchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sandbox",
+              "live"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "eventId",
+          "eventType",
+          "organizationId",
+          "connectionId",
+          "branchId",
+          "environment",
+          "requestId",
+          "version",
+          "sequence",
+          "occurredAt"
+        ],
+        "additionalProperties": false
+      },
+      "Changes": {
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "hasMore": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "events",
+          "nextCursor",
+          "hasMore"
+        ],
+        "additionalProperties": false
+      },
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 400,
+            "maximum": 599
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "traceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status",
+          "code",
+          "traceId",
+          "retryable"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/billing/context": {
+      "get": {
+        "operationId": "getBillingContext",
+        "summary": "Проверить серверное подключение",
+        "description": "Идентичность приложения, фирмы, филиала и среды определяет сервер. Перед отправкой данных покупателя вызывающая сторона сверяет все четыре поля и возможности.",
+        "x-required-grants": [
+          "billing:read"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connection"
+                },
+                "example": {
+                  "organizationId": "org_sample",
+                  "connectionId": "con_shopA",
+                  "branchId": "main",
+                  "environment": "live",
+                  "applicationId": "shopA",
+                  "grants": [
+                    "billing:read",
+                    "billing:prepare",
+                    "billing:files"
+                  ],
+                  "currencies": [
+                    "CZK"
+                  ],
+                  "maxLines": 40,
+                  "capabilities": [
+                    "review",
+                    "payment_receipt",
+                    "pdf",
+                    "changes"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired or revoked key",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Binding or grant mismatch",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Throttled. Respect Retry-After.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Delay in seconds"
+              }
+            }
+          },
+          "503": {
+            "description": "Temporarily unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/billing/requests": {
+      "post": {
+        "operationId": "prepareBillingRequest",
+        "summary": "Создать один черновик для согласованной версии заказа",
+        "description": "Идентификаторы в теле служат для сверки. Один заказ может иметь несколько ревизий, но только одну активную итоговую фактуру. При новом содержимом той же ревизии вернуть 409. Новая ревизия требует отдельной проверки. Все суммы в геллерах. Выпуск и оплата недоступны на этом маршруте.",
+        "x-required-grants": [
+          "billing:prepare",
+          "billing:read"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 100,
+              "pattern": "^[a-zA-Z0-9_-]{8,100}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Already recorded. Return current state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingRequest"
+                },
+                "example": {
+                  "organizationId": "org_sample",
+                  "connectionId": "con_shopA",
+                  "branchId": "main",
+                  "environment": "live",
+                  "externalOrderId": "K-1007",
+                  "revision": 1,
+                  "requestId": "br_1007",
+                  "version": 4,
+                  "currency": "CZK",
+                  "reviewPath": "/app?view=invoices&invoice=inv_example",
+                  "documentState": "issued",
+                  "paymentState": "partial",
+                  "reconciliation": "matched",
+                  "agreedGrossMinor": 285000,
+                  "invoicedMinor": 285000,
+                  "appliedMinor": 100000,
+                  "outstandingMinor": 185000,
+                  "creditMinor": 0,
+                  "documents": [
+                    {
+                      "documentId": "inv_example",
+                      "kind": "invoice",
+                      "number": "TEST-001",
+                      "state": "issued",
+                      "amountMinor": 285000,
+                      "effect": "charge",
+                      "issuedAt": "2026-12-30T12:00:00Z",
+                      "fileAvailable": true
+                    },
+                    {
+                      "documentId": "doc_cash1",
+                      "kind": "payment_receipt",
+                      "number": "TEST-R01",
+                      "state": "issued",
+                      "amountMinor": 100000,
+                      "effect": "evidence",
+                      "paymentId": "p1",
+                      "relatedDocumentId": "inv_example",
+                      "issuedAt": "2026-12-30T12:00:00Z",
+                      "fileAvailable": true
+                    }
+                  ],
+                  "payments": [
+                    {
+                      "paymentId": "p1",
+                      "amountMinor": 100000,
+                      "refundedMinor": 0,
+                      "method": "cash",
+                      "state": "confirmed",
+                      "confirmedAt": "2026-12-30T12:00:00Z"
+                    }
+                  ],
+                  "updatedAt": "2026-12-30T12:00:00Z"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created, pending human review in KERFINE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingRequest"
+                },
+                "example": {
+                  "organizationId": "org_sample",
+                  "connectionId": "con_shopA",
+                  "branchId": "main",
+                  "environment": "live",
+                  "externalOrderId": "K-1007",
+                  "revision": 1,
+                  "requestId": "br_1007",
+                  "version": 1,
+                  "currency": "CZK",
+                  "reviewPath": "/app?draft=example",
+                  "documentState": "draft",
+                  "paymentState": "unpaid",
+                  "reconciliation": "matched",
+                  "agreedGrossMinor": 285000,
+                  "invoicedMinor": 0,
+                  "appliedMinor": 0,
+                  "outstandingMinor": 0,
+                  "creditMinor": 0,
+                  "documents": [],
+                  "payments": [],
+                  "updatedAt": "2026-12-30T12:00:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired or revoked key",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Binding or grant mismatch",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Reused key with different intent, conflicting revision or stale cursor",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unsupported amount, tax treatment or input",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Throttled. Respect Retry-After.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Delay in seconds"
+              }
+            }
+          },
+          "503": {
+            "description": "Temporarily unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Prepare"
+              },
+              "example": {
+                "organizationId": "org_sample",
+                "connectionId": "con_shopA",
+                "branchId": "main",
+                "environment": "live",
+                "externalOrderId": "K-1007",
+                "revision": 1,
+                "currency": "CZK",
+                "agreedGrossMinor": 285000,
+                "serviceDate": "2026-12-30",
+                "requestedDueDate": "2027-01-13",
+                "customer": {
+                  "name": "Ukázkový zákazník",
+                  "address": "Testovací 1, Praha"
+                },
+                "lines": [
+                  {
+                    "lineId": "work",
+                    "description": "Výměna oleje",
+                    "quantity": 1,
+                    "unit": "služba",
+                    "unitGrossMinor": 125000
+                  },
+                  {
+                    "lineId": "material",
+                    "description": "Olej a filtr",
+                    "quantity": 1,
+                    "unit": "ks",
+                    "unitGrossMinor": 160000
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/billing/requests/lookup": {
+      "get": {
+        "operationId": "lookupBillingRequest",
+        "summary": "Найти операцию по заказу и версии в пределах одного подключения",
+        "description": "Восстановление после потери ответа. Для повтора использовать прежние тело и ключ. Параметры запроса не должны содержать персональные данные.",
+        "x-required-grants": [
+          "billing:read"
+        ],
+        "parameters": [
+          {
+            "name": "externalOrderId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingRequest"
+                },
+                "example": {
+                  "organizationId": "org_sample",
+                  "connectionId": "con_shopA",
+                  "branchId": "main",
+                  "environment": "live",
+                  "externalOrderId": "K-1007",
+                  "revision": 1,
+                  "requestId": "br_1007",
+                  "version": 4,
+                  "currency": "CZK",
+                  "reviewPath": "/app?view=invoices&invoice=inv_example",
+                  "documentState": "issued",
+                  "paymentState": "partial",
+                  "reconciliation": "matched",
+                  "agreedGrossMinor": 285000,
+                  "invoicedMinor": 285000,
+                  "appliedMinor": 100000,
+                  "outstandingMinor": 185000,
+                  "creditMinor": 0,
+                  "documents": [
+                    {
+                      "documentId": "inv_example",
+                      "kind": "invoice",
+                      "number": "TEST-001",
+                      "state": "issued",
+                      "amountMinor": 285000,
+                      "effect": "charge",
+                      "issuedAt": "2026-12-30T12:00:00Z",
+                      "fileAvailable": true
+                    },
+                    {
+                      "documentId": "doc_cash1",
+                      "kind": "payment_receipt",
+                      "number": "TEST-R01",
+                      "state": "issued",
+                      "amountMinor": 100000,
+                      "effect": "evidence",
+                      "paymentId": "p1",
+                      "relatedDocumentId": "inv_example",
+                      "issuedAt": "2026-12-30T12:00:00Z",
+                      "fileAvailable": true
+                    }
+                  ],
+                  "payments": [
+                    {
+                      "paymentId": "p1",
+                      "amountMinor": 100000,
+                      "refundedMinor": 0,
+                      "method": "cash",
+                      "state": "confirmed",
+                      "confirmedAt": "2026-12-30T12:00:00Z"
+                    }
+                  ],
+                  "updatedAt": "2026-12-30T12:00:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired or revoked key",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Binding or grant mismatch",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Object not visible to this connection",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Throttled. Respect Retry-After.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Delay in seconds"
+              }
+            }
+          },
+          "503": {
+            "description": "Temporarily unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/billing/requests/{requestId}": {
+      "get": {
+        "operationId": "getBillingRequest",
+        "summary": "Сверить актуальное состояние",
+        "description": "Состояние сверяется с журналом оплат KERFINE. Даже нулевой остаток не разрешает выдачу по черновику, сторно, конфликту или устаревшим данным.",
+        "x-required-grants": [
+          "billing:read"
+        ],
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingRequest"
+                },
+                "example": {
+                  "organizationId": "org_sample",
+                  "connectionId": "con_shopA",
+                  "branchId": "main",
+                  "environment": "live",
+                  "externalOrderId": "K-1007",
+                  "revision": 1,
+                  "requestId": "br_1007",
+                  "version": 4,
+                  "currency": "CZK",
+                  "reviewPath": "/app?view=invoices&invoice=inv_example",
+                  "documentState": "issued",
+                  "paymentState": "partial",
+                  "reconciliation": "matched",
+                  "agreedGrossMinor": 285000,
+                  "invoicedMinor": 285000,
+                  "appliedMinor": 100000,
+                  "outstandingMinor": 185000,
+                  "creditMinor": 0,
+                  "documents": [
+                    {
+                      "documentId": "inv_example",
+                      "kind": "invoice",
+                      "number": "TEST-001",
+                      "state": "issued",
+                      "amountMinor": 285000,
+                      "effect": "charge",
+                      "issuedAt": "2026-12-30T12:00:00Z",
+                      "fileAvailable": true
+                    },
+                    {
+                      "documentId": "doc_cash1",
+                      "kind": "payment_receipt",
+                      "number": "TEST-R01",
+                      "state": "issued",
+                      "amountMinor": 100000,
+                      "effect": "evidence",
+                      "paymentId": "p1",
+                      "relatedDocumentId": "inv_example",
+                      "issuedAt": "2026-12-30T12:00:00Z",
+                      "fileAvailable": true
+                    }
+                  ],
+                  "payments": [
+                    {
+                      "paymentId": "p1",
+                      "amountMinor": 100000,
+                      "refundedMinor": 0,
+                      "method": "cash",
+                      "state": "confirmed",
+                      "confirmedAt": "2026-12-30T12:00:00Z"
+                    }
+                  ],
+                  "updatedAt": "2026-12-30T12:00:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired or revoked key",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Binding or grant mismatch",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Object not visible to this connection",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Throttled. Respect Retry-After.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Delay in seconds"
+              }
+            }
+          },
+          "503": {
+            "description": "Temporarily unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/billing/changes": {
+      "get": {
+        "operationId": "listBillingChanges",
+        "summary": "Получить пропущенные события подключения",
+        "description": "Курсор принадлежит одному подключению и окружению. Без курсора выдать начальную выборку из доступной истории. При потере части истории требует полной сверки и нового курсора. Порядок задаёт sequence. Запоминайте курсор после обработки всей страницы.",
+        "x-required-grants": [
+          "billing:read"
+        ],
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Changes"
+                },
+                "example": {
+                  "events": [
+                    {
+                      "eventId": "evt_demo_4",
+                      "eventType": "billing.receipt_issued",
+                      "organizationId": "org_sample",
+                      "connectionId": "con_shopA",
+                      "branchId": "main",
+                      "environment": "live",
+                      "requestId": "br_1007",
+                      "version": 4,
+                      "sequence": 4,
+                      "occurredAt": "2026-12-30T12:00:00Z"
+                    }
+                  ],
+                  "nextCursor": "opaque_demo_cursor",
+                  "hasMore": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired or revoked key",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Binding or grant mismatch",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Reused key with different intent, conflicting revision or stale cursor",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Throttled. Respect Retry-After.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Delay in seconds"
+              }
+            }
+          },
+          "503": {
+            "description": "Temporarily unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/billing/requests/{requestId}/documents/{documentId}/file": {
+      "get": {
+        "operationId": "downloadBillingDocument",
+        "summary": "Получить доступный PDF выпущенного документа",
+        "description": "Только для выданных документов доступного заказа. Проверить и связь с requestId, и принадлежность подключению. Для отозванного файла отказать в выдаче. Партнёр проверяет конечного получателя отдельно.",
+        "x-required-grants": [
+          "billing:read",
+          "billing:files"
+        ],
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            }
+          },
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Private PDF of authorized issued document only",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "private, no-store"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, expired or revoked key",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Binding or grant mismatch",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Object not visible to this connection",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Reused key with different intent, conflicting revision or stale cursor",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Throttled. Respect Retry-After.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "description": "Delay in seconds"
+              }
+            }
+          },
+          "503": {
+            "description": "Temporarily unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  }
+}

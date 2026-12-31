@@ -1,0 +1,20 @@
+{
+  "organizationId": "org_sample",
+  "connectionId": "con_shopA",
+  "branchId": "main",
+  "environment": "sandbox",
+  "externalOrderId": "K-1007",
+  "revision": 1,
+  "currency": "CZK",
+  "agreedGrossMinor": 285000,
+  "serviceDate": "2026-12-30",
+  "requestedDueDate": "2027-01-13",
+  "customer": {
+    "name": "Testovací zákazník",
+    "address": "Ukázková 1, Praha"
+  },
+  "lines": [
+    {"lineId":"A","description":"Balicí sada","unit":"ks","quantity":1,"unitGrossMinor":125000},
+    {"lineId":"B","description":"Dárková sada","unit":"ks","quantity":2,"unitGrossMinor":80000}
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "name": "KERFINE shop · sandbox billing request",
+  "active": false,
+  "nodes": [
+    {
+      "id": "manual",
+      "name": "Manual test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "context",
+      "name": "Verify connection",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        240,
+        0
+      ],
+      "retryOnFail": false,
+      "parameters": {
+        "method": "GET",
+        "url": "https://example.invalid/api/v1/billing/context",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "sendCredentialsOnCrossOriginRedirect": false,
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "neverError": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "check",
+      "name": "Require sandbox match",
+      "position": [
+        480,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const c = $input.first().json;\nif (!(c.environment === 'sandbox' && c.applicationId === 'shopA' && c.organizationId === 'org_sample' && c.connectionId === 'con_shopA' && c.branchId === 'main' && c.currencies.includes('CZK') && c.maxLines >= 2 && ['billing:read','billing:prepare'].every(g => c.grants.includes(g)))) {\n  throw new Error('Review sandbox connection and grants.');\n}\nreturn [{json:{verified:true}}];"
+      }
+    },
+    {
+      "id": "draft",
+      "name": "Prepare linked draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        720,
+        0
+      ],
+      "retryOnFail": false,
+      "parameters": {
+        "method": "POST",
+        "url": "https://example.invalid/api/v1/billing/requests",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "shop-K-1007-v1"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\"organizationId\":\"org_sample\",\"connectionId\":\"con_shopA\",\"branchId\":\"main\",\"environment\":\"sandbox\",\"externalOrderId\":\"K-1007\",\"revision\":1,\"currency\":\"CZK\",\"agreedGrossMinor\":285000,\"serviceDate\":\"2026-12-30\",\"requestedDueDate\":\"2027-01-13\",\"customer\":{\"name\":\"Testovací zákazník\",\"address\":\"Ukázková 1, Praha\"},\"lines\":[{\"lineId\":\"A\",\"description\":\"Balicí sada\",\"unit\":\"ks\",\"quantity\":1,\"unitGrossMinor\":125000},{\"lineId\":\"B\",\"description\":\"Dárková sada\",\"unit\":\"ks\",\"quantity\":2,\"unitGrossMinor\":80000}]}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "sendCredentialsOnCrossOriginRedirect": false,
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "neverError": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual test": {
+      "main": [
+        [
+          {
+            "node": "Verify connection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify connection": {
+      "main": [
+        [
+          {
+            "node": "Require sandbox match",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Require sandbox match": {
+      "main": [
+        [
+          {
+            "node": "Prepare linked draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  }
+}

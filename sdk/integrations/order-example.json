@@ -1,0 +1,20 @@
+{
+  "operationId": "crm-demo-order-0001",
+  "draft": {
+    "client": "Example customer — synthetic fixture",
+    "date": "2026-11-08",
+    "due": "2026-11-22",
+    "currency": "CZK",
+    "note": "Synthetic draft for human review",
+    "items": [
+      {
+        "description": "Consulting — synthetic fixture",
+        "qty": 2,
+        "unit": "hod",
+        "price": 340,
+        "vat": 0,
+        "discount": 0
+      }
+    ]
+  }
+}
